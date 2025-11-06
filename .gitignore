@@ -1,0 +1,93 @@
+# ============================================================================
+# .gitignore - Ofertas Laborales AWS
+# ============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+ENV/
+env/
+
+# AWS Credentials (NUNCA commitear)
+aws_config.json
+*credentials*.json
+*.pem
+*.key
+
+# Data Files (grandes archivos de datos)
+*.csv
+*.json
+!config/*.json
+!sql/**/*.json
+*.parquet
+*.xlsx
+*.xls
+
+# Logs
+*.log
+logs/
+*.out
+
+# Cassandra
+cassandra-data/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Jupyter Notebooks (si se usan)
+.ipynb_checkpoints/
+*.ipynb
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Backup files
+*.bak
+*.backup
+
+# Documentación generada
+docs/_build/
+site/
+
+# ============================================================================
+# IMPORTANTE: 
+# - NUNCA commitear credenciales AWS
+# - NUNCA commitear archivos .pem de EC2
+# - Datos scrapeados deben estar en S3, no en Git
+# ============================================================================

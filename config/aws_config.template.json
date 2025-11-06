@@ -1,0 +1,85 @@
+{
+  "_comment": "Template de configuración AWS. Copiar a aws_config.json y completar con valores reales",
+  
+  "aws": {
+    "region": "us-east-1",
+    "account_id": "YOUR_ACCOUNT_ID",
+    "credentials": {
+      "_comment": "Mejor usar aws configure en lugar de hardcodear credenciales",
+      "access_key_id": "AKIAIOSFODNN7EXAMPLE",
+      "secret_access_key": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+    }
+  },
+  
+  "s3": {
+    "bucket_name": "practicas-scraping-YOUR-SUFFIX",
+    "folders": {
+      "raw": "raw/",
+      "processed": "processed/",
+      "scripts": "scripts/",
+      "data": "data/",
+      "docs": "docs/",
+      "logs": "logs/"
+    },
+    "public_url_base": "https://practicas-scraping-YOUR-SUFFIX.s3.us-east-1.amazonaws.com"
+  },
+  
+  "dynamodb": {
+    "table_name": "ofertas_activas",
+    "billing_mode": "PAY_PER_REQUEST",
+    "ttl_days": 60,
+    "gsi": {
+      "name": "GSI_EMPRESA",
+      "partition_key": "empresa",
+      "sort_key": "fecha_scraping"
+    }
+  },
+  
+  "cassandra": {
+    "host": "127.0.0.1",
+    "port": 9042,
+    "keyspace": "mercado_laboral",
+    "replication_factor": 1,
+    "consistency_level": "ONE"
+  },
+  
+  "ec2": {
+    "instance_type": "t3.medium",
+    "ami_id": "ami-0c55b159cbfafe1f0",
+    "key_name": "ofertas-key",
+    "security_group": "default"
+  },
+  
+  "emr": {
+    "_comment": "EMR opcional - no usado en versión final",
+    "release_label": "emr-6.15.0",
+    "instance_type_master": "m5.xlarge",
+    "instance_type_core": "m5.xlarge",
+    "instance_count_core": 2,
+    "auto_termination_minutes": 60
+  },
+  
+  "scraping": {
+    "base_url": "https://www.practicas.pe",
+    "delay_seconds": 2,
+    "max_ofertas_per_carrera": 50,
+    "carreras": [
+      "sistemas",
+      "psicologia",
+      "administracion"
+    ],
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  },
+  
+  "processing": {
+    "default_salary": 1000.0,
+    "text_field_max_length": 500,
+    "distrito_default": "lima_centro"
+  },
+  
+  "logging": {
+    "level": "INFO",
+    "log_file": "~/logs/scraping.log",
+    "format": "%(asctime)s - %(levelname)s - %(message)s"
+  }
+}

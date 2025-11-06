@@ -1,0 +1,62 @@
+{
+  "TableName": "ofertas_activas",
+  "KeySchema": [
+    {
+      "AttributeName": "carrera",
+      "KeyType": "HASH"
+    },
+    {
+      "AttributeName": "fecha_scraping",
+      "KeyType": "RANGE"
+    }
+  ],
+  "AttributeDefinitions": [
+    {
+      "AttributeName": "carrera",
+      "AttributeType": "S"
+    },
+    {
+      "AttributeName": "fecha_scraping",
+      "AttributeType": "S"
+    },
+    {
+      "AttributeName": "empresa",
+      "AttributeType": "S"
+    }
+  ],
+  "GlobalSecondaryIndexes": [
+    {
+      "IndexName": "GSI_EMPRESA",
+      "KeySchema": [
+        {
+          "AttributeName": "empresa",
+          "KeyType": "HASH"
+        },
+        {
+          "AttributeName": "fecha_scraping",
+          "KeyType": "RANGE"
+        }
+      ],
+      "Projection": {
+        "ProjectionType": "ALL"
+      }
+    }
+  ],
+  "BillingMode": "PAY_PER_REQUEST",
+  "StreamSpecification": {
+    "StreamEnabled": false
+  },
+  "SSESpecification": {
+    "Enabled": false
+  },
+  "Tags": [
+    {
+      "Key": "Proyecto",
+      "Value": "ofertas-laborales"
+    },
+    {
+      "Key": "Ambiente",
+      "Value": "desarrollo"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+# ============================================================================
+# Python Dependencies - Ofertas Laborales AWS
+# ============================================================================
+# Instalación: pip install -r config/requirements.txt
+# ============================================================================
+
+# Web Scraping
+beautifulsoup4==4.12.2
+requests==2.31.0
+lxml==4.9.3
+
+# Data Processing
+pandas==2.1.3
+numpy==1.26.2
+
+# AWS SDK
+boto3==1.29.7
+botocore==1.32.7
+
+# Cassandra Driver
+cassandra-driver==3.29.1
+geomet==1.1.0  # Dependencia de cassandra-driver
+
+# Utilities
+python-dateutil==2.8.2
+pytz==2023.3
+
+# Data Validation (opcional)
+# pydantic==2.5.0
+
+# Testing (opcional)
+# pytest==7.4.3
+# pytest-cov==4.1.0
+
+# Logging mejorado (opcional)
+# loguru==0.7.2
+
+# Progress bars (opcional)
+# tqdm==4.66.1
+
+# ============================================================================
+# NOTAS DE VERSIONES
+# ============================================================================
+# - beautifulsoup4: Parser HTML robusto
+# - requests: Cliente HTTP simple
+# - lxml: Parser XML/HTML rápido (alternativa a html.parser)
+# - pandas: Manipulación de DataFrames
+# - boto3: SDK oficial de AWS
+# - cassandra-driver: Driver oficial de DataStax para Cassandra
+# 
+# COMPATIBILIDAD:
+# - Python 3.10+
+# - Ubuntu 22.04 LTS
+# - macOS 12+
+# - Windows 10+
+# ============================================================================
